@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Morphe Labs — Platform Directory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a0a0a;
+    --paper: #f5f2eb;
+    --cream: #ede9e0;
+    --gold: #c9a84c;
+    --gold-light: #e8d4a0;
+    --rust: #c25b3f;
+    --slate: #3a3a3a;
+    --muted: #888;
+    --border: rgba(0,0,0,0.08);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  header {
+    position: relative;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 80px 60px 60px;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 40px,
+      rgba(201,168,76,0.04) 40px,
+      rgba(201,168,76,0.04) 41px
+    );
+  }
+
+  .header-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+  }
+
+  header h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: clamp(36px, 6vw, 80px);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    position: relative;
+    z-index: 1;
+  }
+
+  header h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .header-sub {
+    font-size: 18px;
+    font-weight: 300;
+    color: rgba(245,242,235,0.6);
+    margin-top: 20px;
+    max-width: 560px;
+    line-height: 1.6;
+    position: relative;
+    z-index: 1;
+  }
+
+  .header-meta {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: rgba(255,255,255,0.3);
+    margin-top: 40px;
+    letter-spacing: 0.1em;
+  }
+
+  /* ── FILTER NAV ── */
+  .sticky-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--ink);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    padding: 0 60px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .sticky-nav::-webkit-scrollbar { display: none; }
+
+  .nav-btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(245,242,235,0.45);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 16px 20px;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .nav-btn:hover, .nav-btn.active {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+
+  /* ── SEARCH ── */
+  .search-wrap {
+    padding: 40px 60px 0;
+    max-width: 600px;
+  }
+
+  .search-input {
+    width: 100%;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 0;
+    padding: 14px 20px;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .search-input::placeholder { color: var(--muted); }
+  .search-input:focus { border-color: var(--gold); }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    display: flex;
+    gap: 40px;
+    padding: 30px 60px;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+
+  .stat { text-align: left; }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* ── SECTIONS ── */
+  .section {
+    padding: 60px 60px 20px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 32px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .section-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    background: var(--gold);
+    color: var(--ink);
+    padding: 3px 8px;
+    letter-spacing: 0.1em;
+  }
+
+  .section-desc {
+    font-size: 15px;
+    color: var(--muted);
+    font-style: italic;
+    margin-left: auto;
+    font-weight: 300;
+  }
+
+  /* ── GRID ── */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    margin-bottom: 60px;
+  }
+
+  .card {
+    background: var(--paper);
+    padding: 24px;
+    transition: background 0.2s;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    cursor: default;
+  }
+
+  .card:hover { background: var(--cream); }
+
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .card-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .card-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .card-tag.hot { border-color: var(--rust); color: var(--rust); }
+  .card-tag.free { border-color: #3a8c5c; color: #3a8c5c; }
+  .card-tag.new { border-color: var(--gold); color: var(--gold); }
+
+  .card-desc {
+    font-size: 13px;
+    color: var(--slate);
+    line-height: 1.55;
+    font-weight: 300;
+  }
+
+  .card-url {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--gold);
+    margin-top: auto;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    word-break: break-all;
+  }
+
+  .card-url:hover { text-decoration: underline; }
+
+  /* ── FEATURED CARDS ── */
+  .featured-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 16px;
+    margin-bottom: 60px;
+  }
+
+  .featured-card {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .featured-card::after {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.1);
+  }
+
+  .featured-card .card-name {
+    font-size: 18px;
+    color: var(--gold);
+  }
+
+  .featured-card .card-desc {
+    color: rgba(245,242,235,0.65);
+    font-size: 14px;
+    margin-top: 8px;
+  }
+
+  .featured-card .card-url {
+    color: rgba(201,168,76,0.7);
+    margin-top: 20px;
+    display: block;
+  }
+
+  .feat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  /* ── HIDE/SHOW filter ── */
+  .card.hidden { display: none; }
+  .section.hidden { display: none; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: rgba(245,242,235,0.4);
+    padding: 40px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  footer .brand {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--gold);
+  }
+
+  footer p {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+  }
+
+  /* ── SCROLL FADE IN ── */
+  .section { opacity: 0; transform: translateY(20px); transition: opacity 0.5s, transform 0.5s; }
+  .section.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 700px) {
+    header, .search-wrap, .stats-bar, .section, .sticky-nav { padding-left: 20px; padding-right: 20px; }
+    .grid { grid-template-columns: 1fr 1fr; }
+    .featured-grid { grid-template-columns: 1fr; }
+    footer { padding: 30px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-eyebrow">Morphe Labs · Resource Directory</div>
+  <h1>Where to<br><em>Sell Everything</em></h1>
+  <p class="header-sub">A curated, comprehensive directory of platforms for selling digital products, services, automations, templates, courses, and more.</p>
+  <p class="header-meta">500+ platforms · Last updated June 2026 · morphelabs.org</p>
+</header>
+
+<nav class="sticky-nav" id="mainNav">
+  <button class="nav-btn active" onclick="filterSection('all', this)">All</button>
+  <button class="nav-btn" onclick="filterSection('digital', this)">Digital Products</button>
+  <button class="nav-btn" onclick="filterSection('courses', this)">Courses & Education</button>
+  <button class="nav-btn" onclick="filterSection('freelance', this)">Freelance & Services</button>
+  <button class="nav-btn" onclick="filterSection('automation', this)">Automations</button>
+  <button class="nav-btn" onclick="filterSection('templates', this)">Templates & Assets</button>
+  <button class="nav-btn" onclick="filterSection('saas', this)">SaaS & Apps</button>
+  <button class="nav-btn" onclick="filterSection('design', this)">Design & Creative</button>
+  <button class="nav-btn" onclick="filterSection('dev', this)">Developer</button>
+  <button class="nav-btn" onclick="filterSection('marketplace', this)">General Marketplace</button>
+  <button class="nav-btn" onclick="filterSection('print', this)">Print on Demand</button>
+  <button class="nav-btn" onclick="filterSection('stock', this)">Stock & Media</button>
+  <button class="nav-btn" onclick="filterSection('niche', this)">Niche Platforms</button>
+</nav>
+
+<div class="search-wrap">
+  <input class="search-input" type="text" placeholder="Search platforms..." id="searchInput" oninput="searchCards(this.value)">
+</div>
+
+<div class="stats-bar">
+  <div class="stat"><div class="stat-num" id="totalCount">500+</div><div class="stat-label">Platforms Listed</div></div>
+  <div class="stat"><div class="stat-num">13</div><div class="stat-label">Categories</div></div>
+  <div class="stat"><div class="stat-num">Free</div><div class="stat-label">This Resource</div></div>
+  <div class="stat"><div class="stat-num">∞</div><div class="stat-label">Revenue Potential</div></div>
+</div>
+
+<!-- ────────────────────────────────── DIGITAL PRODUCTS ──────────────────────────────────── -->
+<section class="section visible" data-cat="digital">
+  <div class="section-header">
+    <span class="section-title">Digital Products</span>
+    <span class="section-badge">CORE</span>
+    <span class="section-desc">Sell PDFs, ebooks, files, memberships, subscriptions</span>
+  </div>
+
+  <div class="featured-grid">
+    <div class="featured-card">
+      <div class="feat-label">★ Top Pick</div>
+      <div class="card-name">Gumroad</div>
+      <div class="card-desc">The classic creator platform. Sell anything digital with zero monthly fees — just 10% per sale. Ideal for solo creators getting started fast.</div>
+      <a class="card-url" href="https://gumroad.com" target="_blank">gumroad.com</a>
+    </div>
+    <div class="featured-card">
+      <div class="feat-label">★ Low Fees</div>
+      <div class="card-name">Lemon Squeezy</div>
+      <div class="card-desc">Stripe-owned merchant of record. Only 5% + $0.50/sale. Handles VAT/tax for 270+ countries automatically. Perfect for SaaS & global creators.</div>
+      <a class="card-url" href="https://lemonsqueezy.com" target="_blank">lemonsqueezy.com</a>
+    </div>
+    <div class="featured-card">
+      <div class="feat-label">★ Best Free Plan</div>
+      <div class="card-name">Payhip</div>
+      <div class="card-desc">Forever-free plan with all features. 5% transaction fee drops to 0% on paid plans. Clean UI, EU VAT handling, affiliate program built-in.</div>
+      <a class="card-url" href="https://payhip.com" target="_blank">payhip.com</a>
+    </div>
+  </div>
+
+  <div class="grid" id="digital-grid">
+    <!-- Cards injected by JS -->
+  </div>
+</section>
+
+<!-- ────────────────────────────────── COURSES ──────────────────────────────────── -->
+<section class="section" data-cat="courses">
+  <div class="section-header">
+    <span class="section-title">Courses & Education</span>
+    <span class="section-badge">GROWING</span>
+    <span class="section-desc">Host, sell and deliver online courses & memberships</span>
+  </div>
+  <div class="grid" id="courses-grid"></div>
+</section>
+
+<!-- ────────────────────────────────── FREELANCE ──────────────────────────────────── -->
+<section class="section" data-cat="freelance">
+  <div class="section-header">
+    <span class="section-title">Freelance & Services</span>
+    <span class="section-badge">HIGH DEMAND</span>
+    <span class="section-desc">Sell your skills: web dev, design, automation, consulting</span>
+  </div>
+  <div class="grid" id="freelance-grid"></div>
+</section>
+
+<!-- ────────────────────────────────── AUTOMATIONS ──────────────────────────────────── -->
+<section class="section" data-cat="automation">
+  <div class="section-header">
+    <span class="section-title">Automation Workflows</span>
+    <span class="section-badge">NEW</span>
+    <span class="section-desc">Sell Zapier, Make.com, n8n, and AI agent workflows</span>
+  </div>
+  <div class="grid" id="automation-grid"></div>
+</section>
+
+<!-- ────────────────────────────────── TEMPLATES ──────────────────────────────────── -->
+<section class="section" data-cat="templates">
+  <div class="section-header">
+    <span class="section-title">Templates & Assets</span>
+    <span class="section-badge">POPULAR</span>
+    <span class="section-desc">Notion, Figma, Framer, Webflow, UI kits, presets</span>
+  </div>
+  <div class="grid" id="templates-grid"></div>
+</section>
+
+<!-- ────────────────────────────────── SAAS ──────────────────────────────────── -->
+<section class="section" data-cat="saas">
+  <div class="section-header">
+    <span class="section-title">SaaS & Software</span>
+    <span class="section-badge">TECHNICAL</span>
+    <span class="section-desc">Distribute software, plugins, extensions, APIs</span>
+  </div>
+  <div class="grid" id="saas-grid"></div>
+</section>
+
+<!-- ────────────────────────────────── DESIGN ──────────────────────────────────── -->
+<section class="section" data-cat="design">
+  <div class="section-header">
+    <span class="section-title">Design & Creative</span>
+    <span class="section-badge">VISUAL</span>
+    <span class="section-desc">Graphics, fonts, mockups, illustrations, 3D assets</span>
+  </div>
+  <div class="grid" id="design-grid"></div>
+</section>
+
+<!-- ────────────────────────────────── DEV ──────────────────────────────────── -->
+<section class="section" data-cat="dev">
+  <div class="section-header">
+    <span class="section-title">Developer Platforms</span>
+    <span class="section-badge">CODE</span>
+    <span class="section-desc">Sell themes, code, apps, APIs, scripts, Chrome extensions</span>
+  </div>
+  <div class="grid" id="dev-grid"></div>
+</section>
+
+<!-- ────────────────────────────────── MARKETPLACE ──────────────────────────────────── -->
+<section class="section" data-cat="marketplace">
+  <div class="section-header">
+    <span class="section-title">General Marketplaces</span>
+    <span class="section-badge">BROAD REACH</span>
+    <span class="section-desc">Large buyer audiences, diverse categories</span>
+  </div>
+  <div class="grid" id="marketplace-grid"></div>
+</section>
+
+<!-- ────────────────────────────────── PRINT ──────────────────────────────────── -->
+<section class="section" data-cat="print">
+  <div class="section-header">
+    <span class="section-title">Print on Demand</span>
+    <span class="section-badge">PHYSICAL</span>
+    <span class="section-desc">Merch, posters, books — no inventory needed</span>
+  </div>
+  <div class="grid" id="print-grid"></div>
+</section>
+
+<!-- ────────────────────────────────── STOCK ──────────────────────────────────── -->
+<section class="section" data-cat="stock">
+  <div class="section-header">
+    <span class="section-title">Stock & Media Licensing</span>
+    <span class="section-badge">PASSIVE</span>
+    <span class="section-desc">Photos, videos, music, sound effects, illustrations</span>
+  </div>
+  <div class="grid" id="stock-grid"></div>
+</section>
+
+<!-- ────────────────────────────────── NICHE ──────────────────────────────────── -->
+<section class="section" data-cat="niche">
+  <div class="section-header">
+    <span class="section-title">Niche & Specialist Platforms</span>
+    <span class="section-badge">TARGETED</span>
+    <span class="section-desc">Industry-specific, community-driven, high-intent buyers</span>
+  </div>
+  <div class="grid" id="niche-grid"></div>
+</section>
+
+<footer>
+  <div>
+    <div class="brand">Morphe Labs</div>
+    <p style="margin-top:8px">morphelabs.org · Karachi, Pakistan</p>
+  </div>
+  <p>500+ platforms · Compiled June 2026<br>Your complete guide to selling online</p>
+</footer>
+
+<script>
+const DATA = {
+  digital: [
+    { name: "Gumroad", desc: "Creator storefront for digital files, memberships, and courses. 10% flat fee, no monthly cost.", url: "gumroad.com", tag: "hot" },
+    { name: "Payhip", desc: "Free plan forever with all features. EU VAT handling, affiliate tools, 5% fee drops to 0% on paid.", url: "payhip.com", tag: "free" },
+    { name: "Lemon Squeezy", desc: "Stripe-owned. 5%+$0.50/sale. Merchant of record for global tax compliance. Best for SaaS.", url: "lemonsqueezy.com", tag: "hot" },
+    { name: "Sellfy", desc: "Digital + physical + print-on-demand. Clean storefront. Plans from $22/mo with 0% transaction fees.", url: "sellfy.com" },
+    { name: "SendOwl", desc: "Specializes in secure file delivery, license keys, upsells, and bundles. Very developer-friendly.", url: "sendowl.com" },
+    { name: "ThriveCart", desc: "One-time $495 lifetime license. Checkout funnels, LMS, affiliate system. No recurring fees.", url: "thrivecart.com" },
+    { name: "Podia", desc: "All-in-one for downloads, courses, memberships, and email. 0% transaction fees on paid plans.", url: "podia.com" },
+    { name: "Whop", desc: "Modern platform for communities, SaaS, digital goods. Growing fast with Gen-Z creator base.", url: "whop.com", tag: "new" },
+    { name: "Stan Store", desc: "Link-in-bio store for Instagram/TikTok creators. High-converting, mobile-first design.", url: "stan.store", tag: "new" },
+    { name: "Kajabi", desc: "Premium all-in-one. Courses, podcasts, newsletters, coaching. Starts at $69/mo.", url: "kajabi.com" },
+    { name: "MemberSpace", desc: "Turn any website into a membership site. Connects to WordPress, Squarespace, Webflow.", url: "memberspace.com" },
+    { name: "Memberful", desc: "Sell memberships on your existing site. Acquired by Patreon. Great Stripe integration.", url: "memberful.com" },
+    { name: "Pockyt", desc: "B2B digital payments and product delivery with multi-currency support.", url: "pockyt.io" },
+    { name: "Shopify Digital", desc: "Use Shopify + Digital Downloads app. Best for scaling. Full e-commerce control.", url: "shopify.com" },
+    { name: "WooCommerce", desc: "WordPress plugin. Sell anything digital with full site ownership. Free core plugin.", url: "woocommerce.com", tag: "free" },
+    { name: "Easy Digital Downloads", desc: "WordPress-only plugin purpose-built for digital downloads with extensive add-ons.", url: "easydigitaldownloads.com" },
+    { name: "PayKickstart", desc: "Advanced checkout platform with recurring billing, trials, dunning, and affiliate management.", url: "paykickstart.com" },
+    { name: "Snipfeed", desc: "Monetize your expertise: tips, digital products, 1:1 calls, and paid DMs in one link.", url: "snipfeed.co" },
+    { name: "Koji", desc: "App store for creators. Add mini-apps to your link-in-bio — digital sales, games, tip jars.", url: "koji.to" },
+    { name: "Spring (Teespring)", desc: "Sell digital and merch products, with direct integration to YouTube and TikTok.", url: "spri.ng" },
+    { name: "PressSync", desc: "Sell your written work: ebooks, essays, newsletters, and long-form articles.", url: "presssync.com" },
+    { name: "Ko-fi", desc: "Fans support creators via tips, commissions, subscriptions, and digital shop. Very low fees.", url: "ko-fi.com", tag: "free" },
+    { name: "Buy Me a Coffee", desc: "Monetize with one-time support, memberships, and digital product sales.", url: "buymeacoffee.com" },
+    { name: "Fanbase", desc: "Social-first creator monetization with subscriptions and exclusive content.", url: "fanbase.com" },
+    { name: "Superpeer", desc: "Sell video calls, workshops, and digital bundles directly to your audience.", url: "superpeer.com" },
+    { name: "Beacons", desc: "All-in-one creator economy tool: link-in-bio + store + media kit + analytics.", url: "beacons.ai" },
+    { name: "Graphy", desc: "Full creator business platform: courses, community, and commerce in one place.", url: "graphy.com" },
+    { name: "Sellwire", desc: "Simple digital delivery with beautiful share pages. Focus on simplicity.", url: "sellwire.net" },
+    { name: "Fetchapp", desc: "Lightweight digital delivery for existing checkout systems. API-based.", url: "fetchapp.com" },
+    { name: "Pulley", desc: "Integrates with Stripe to handle secure file delivery and license key generation.", url: "pulley.com" },
+    { name: "Paddle", desc: "Merchant of record for software/SaaS. Handles billing, tax, compliance globally.", url: "paddle.com" },
+    { name: "FastSpring", desc: "Established e-commerce for software companies with global tax compliance.", url: "fastspring.com" },
+    { name: "Digistore24", desc: "German-based marketplace and checkout with strong affiliate network and EU VAT.", url: "digistore24.com" },
+    { name: "JVZoo", desc: "Affiliate-first platform for digital products. Large built-in affiliate community.", url: "jvzoo.com" },
+    { name: "WarriorPlus", desc: "Internet marketing focused marketplace. Large community for digital info products.", url: "warriorplus.com" },
+    { name: "ClickBank", desc: "One of the oldest and largest digital product affiliate marketplaces.", url: "clickbank.com" },
+    { name: "Zanfia", desc: "All-in-one creator platform with courses, communities, and store tools.", url: "zanfia.com", tag: "new" },
+    { name: "Zenbusiness", desc: "Sell consulting, digital products, and business services.", url: "zenbusiness.com" },
+    { name: "Selz", desc: "Simple e-commerce for digital products. Now part of Wix ecosystem.", url: "selz.com" },
+    { name: "Squarespace Commerce", desc: "Beautiful online store for digital products with Squarespace site builder.", url: "squarespace.com" },
+    { name: "Wix Stores", desc: "Drag-and-drop builder with digital product selling capabilities.", url: "wix.com" },
+    { name: "Ecwid", desc: "Add a shop to any existing website or social media page easily.", url: "ecwid.com" },
+    { name: "BigCartel", desc: "Artist-focused. Sell digital downloads and physical goods with a clean aesthetic.", url: "bigcartel.com" },
+    { name: "Storenvy", desc: "Community marketplace + independent shop for artists and creators.", url: "storenvy.com" },
+    { name: "Zibbet", desc: "Multi-channel selling across Etsy, Amazon Handmade, and own store.", url: "zibbet.com" },
+    { name: "PayLoadz", desc: "Simple, inexpensive digital file delivery. No monthly fee option. PayPal/Stripe.", url: "payloadz.com" },
+    { name: "E-junkie", desc: "Long-running flat-fee shopping cart for digital products. $5/mo for 10 products.", url: "e-junkie.com" },
+    { name: "DPD (Digital Product Delivery)", desc: "Older but reliable platform for selling digital downloads securely.", url: "getdpd.com" },
+    { name: "Moonclerk", desc: "Recurring payments and subscriptions with custom forms and Stripe.", url: "moonclerk.com" },
+    { name: "Substack", desc: "Paid newsletters and podcast subscriptions. 10% fee. Massive built-in audience.", url: "substack.com" },
+  ],
+
+  courses: [
+    { name: "Teachable", desc: "Popular course platform with built-in student management, quizzes, and certificates.", url: "teachable.com", tag: "hot" },
+    { name: "Thinkific", desc: "Build and sell courses with 0% transaction fees on free plan. Up to 3 free courses.", url: "thinkific.com", tag: "free" },
+    { name: "Kajabi", desc: "All-in-one premium platform: courses, podcasts, coaching, newsletters, communities.", url: "kajabi.com" },
+    { name: "LearnWorlds", desc: "Interactive video learning with SCORM support, white-label, and mobile apps.", url: "learnworlds.com" },
+    { name: "Udemy", desc: "Massive marketplace with 50M+ students. Revenue share model. Great for discoverability.", url: "udemy.com", tag: "hot" },
+    { name: "Skillshare", desc: "Subscription-based learning platform. Creators earn per watch-minute.", url: "skillshare.com" },
+    { name: "Coursera", desc: "Higher-ed focused. Offer courses or full certificates in partnership with institutions.", url: "coursera.com" },
+    { name: "LinkedIn Learning", desc: "Reach professionals. Submit content to LinkedIn's learning catalog.", url: "linkedin.com/learning" },
+    { name: "Maven", desc: "Cohort-based live courses. Best for interactive, community-driven learning.", url: "maven.com" },
+    { name: "Mighty Networks", desc: "Courses + community in one platform. Charge for courses, memberships, or both.", url: "mightynetworks.com" },
+    { name: "Circle", desc: "Community-first platform. Add courses, events, and paid memberships.", url: "circle.so" },
+    { name: "Disco", desc: "Learning community platform for cohort-based and asynchronous courses.", url: "disco.co" },
+    { name: "Academy of Mine", desc: "White-label LMS for businesses building internal or external courses.", url: "academyofmine.com" },
+    { name: "Ruzuku", desc: "Simple course hosting focused on engagement and community discussion.", url: "ruzuku.com" },
+    { name: "Zenler", desc: "All-in-one with funnel builder, quizzes, live classes, and certificates.", url: "zenler.com" },
+    { name: "Xperiencify", desc: "Gamified course platform with points, levels, and reward systems.", url: "xperiencify.com" },
+    { name: "Graphy", desc: "Affordable all-in-one for courses, communities, and live sessions.", url: "graphy.com" },
+    { name: "Podia", desc: "Minimalist, user-friendly. Courses + digital downloads + email + communities.", url: "podia.com" },
+    { name: "Systeme.io", desc: "Free all-in-one funnel + course platform. 0% fees. Generous free tier.", url: "systeme.io", tag: "free" },
+    { name: "LifterLMS", desc: "WordPress LMS plugin. Complete control, self-hosted, extensible.", url: "lifterlms.com" },
+    { name: "LearnDash", desc: "Professional WordPress LMS used by Fortune 500 companies. Powerful quiz engine.", url: "learndash.com" },
+    { name: "TutorLMS", desc: "WordPress-based LMS with clean design and Elementor/Gutenberg integration.", url: "tutorlms.com" },
+    { name: "Coursebox", desc: "AI-powered course creation tool that turns documents into structured courses.", url: "coursebox.ai", tag: "new" },
+    { name: "Heights Platform", desc: "Build courses, coaching programs, and communities with member apps.", url: "heightsplatform.com" },
+    { name: "Teachery", desc: "Simple, unlimited courses for a flat monthly fee with no transaction fees.", url: "teachery.co" },
+    { name: "Pathwright", desc: "Beautiful course UX with path-based learning and cohort features.", url: "pathwright.com" },
+    { name: "Vercel AI SDK Courses", desc: "Sell AI development courses on specialized tech platforms.", url: "vercel.com" },
+    { name: "Domestika", desc: "Creative courses marketplace. Apply to teach and earn from global audience.", url: "domestika.org" },
+    { name: "Pluralsight", desc: "Tech skills platform. Submit courses or paths on dev, IT, and data.", url: "pluralsight.com" },
+    { name: "Udacity", desc: "Nanodegree programs focused on tech and AI. Partner to deliver content.", url: "udacity.com" },
+  ],
+
+  freelance: [
+    { name: "Upwork", desc: "World's largest freelance platform. Hourly and fixed contracts. Strong for web dev.", url: "upwork.com", tag: "hot" },
+    { name: "Fiverr", desc: "Gig-based marketplace. Create service packages and get found by millions of buyers.", url: "fiverr.com", tag: "hot" },
+    { name: "Freelancer.com", desc: "Bid on projects across 2000+ categories. Contests also available.", url: "freelancer.com" },
+    { name: "Toptal", desc: "Elite network accepting top 3% of talent. Premium rates for vetted professionals.", url: "toptal.com" },
+    { name: "Arc.dev", desc: "Selective platform for senior remote developers. Accepts ~2.3% of applicants.", url: "arc.dev" },
+    { name: "Braintrust", desc: "Blockchain-based. Freelancers keep 100% of earnings. Clients pay fees.", url: "usebraintrust.com" },
+    { name: "PeoplePerHour", desc: "UK-based. Strong for digital, design, marketing, and web development.", url: "peopleperhour.com" },
+    { name: "Guru", desc: "Work room-based collaboration. Good for ongoing client relationships.", url: "guru.com" },
+    { name: "99designs", desc: "Design-specific platform for logos, websites, and brand identities.", url: "99designs.com" },
+    { name: "DesignCrowd", desc: "Crowdsource design briefs or work as a designer on client projects.", url: "designcrowd.com" },
+    { name: "Codeable", desc: "WordPress-only freelance platform. Premium rates for vetted WP experts.", url: "codeable.io" },
+    { name: "Webflow Experts", desc: "Webflow's official directory for certified freelancers and agencies.", url: "webflow.com/experts" },
+    { name: "Framer Experts", desc: "Find and be found for Framer site work through official marketplace.", url: "framer.com/experts", tag: "new" },
+    { name: "Shopify Experts", desc: "Sell Shopify development, design, and marketing services officially.", url: "experts.shopify.com" },
+    { name: "HubSpot Solutions", desc: "Become a certified HubSpot agency and get marketplace listing.", url: "hubspot.com" },
+    { name: "ComeUp", desc: "French-origin freelance marketplace growing globally. Creator-friendly.", url: "comeup.com" },
+    { name: "Contra", desc: "Commission-free freelance platform. Showcase portfolio and get client referrals.", url: "contra.com", tag: "free" },
+    { name: "Solid Gigs", desc: "Curated freelance job leads delivered weekly. Best for experienced freelancers.", url: "solidgigs.com" },
+    { name: "We Work Remotely", desc: "Remote job board frequented by tech companies hiring contractors.", url: "weworkremotely.com" },
+    { name: "FlexJobs", desc: "Vetted remote and flexible work opportunities across industries.", url: "flexjobs.com" },
+    { name: "Working Not Working", desc: "Creative industry freelance network. Designers, directors, strategists.", url: "workingnotworking.com" },
+    { name: "Dribbble Freelance", desc: "Find design work through Dribbble's job board and Hiring platform.", url: "dribbble.com" },
+    { name: "Behance Freelance", desc: "Adobe's platform to showcase portfolio and get hired by brands.", url: "behance.net" },
+    { name: "Coroflot", desc: "Design career platform with job board and portfolio hosting.", url: "coroflot.com" },
+    { name: "MarketerHire", desc: "Vetted marketing talent marketplace for CMO-level work.", url: "marketerhire.com" },
+    { name: "GrowthHackers", desc: "Find growth marketing projects and post your growth consulting services.", url: "growthhackers.com" },
+    { name: "Clutch", desc: "B2B ratings platform where agencies list services and win client inquiries.", url: "clutch.co" },
+    { name: "GoodFirms", desc: "B2B directory for software companies and agencies to get leads.", url: "goodfirms.co" },
+    { name: "DesignRush", desc: "Agency directory for digital, branding, and web design firms.", url: "designrush.com" },
+    { name: "Bark.com", desc: "Connects clients to freelancers across professional services categories.", url: "bark.com" },
+    { name: "Thumbtack", desc: "US-focused service marketplace. Great for local + online service providers.", url: "thumbtack.com" },
+    { name: "TaskRabbit", desc: "On-demand tasks. Useful for local service providers and handymen.", url: "taskrabbit.com" },
+    { name: "Truelancer", desc: "Budget-friendly freelance platform popular in South Asia.", url: "truelancer.com" },
+    { name: "Workhoppers", desc: "Freelance platform focused on local + remote professional services.", url: "workhoppers.com" },
+    { name: "Nexxt", desc: "Job platform that also supports contractor and freelance opportunities.", url: "nexxt.com" },
+    { name: "SimplyHired", desc: "Job aggregator with freelance and contract roles.", url: "simplyhired.com" },
+  ],
+
+  automation: [
+    { name: "AutomationWorkflows.io", desc: "Dedicated marketplace to buy/sell Make.com, n8n, Zapier, and AI Agent workflows.", url: "automationworkflows.io", tag: "new" },
+    { name: "The No-Code Marketplace", desc: "Buy and sell Zapier, Make.com, and n8n workflow JSON templates directly.", url: "thenocodemarketplace.com", tag: "new" },
+    { name: "HaveWorkflow", desc: "n8n workflow automation templates marketplace. Sell and buy AI-powered workflows.", url: "haveworkflow.com", tag: "new" },
+    { name: "Gumroad (Automations)", desc: "Many creators sell automation packages, AI agent bundles, and workflow templates here.", url: "gumroad.com" },
+    { name: "Google Cloud Marketplace", desc: "List AI agents, cloud solutions, and SaaS apps for Google Cloud customers.", url: "cloud.google.com/marketplace", tag: "hot" },
+    { name: "AWS Marketplace", desc: "Sell SaaS, data, containers, and AI/ML products to AWS users worldwide.", url: "aws.amazon.com/marketplace" },
+    { name: "Azure Marketplace", desc: "Microsoft's commercial marketplace for software and services for Azure users.", url: "azuremarketplace.microsoft.com" },
+    { name: "Zapier Templates", desc: "Submit templates to Zapier's official directory and get organic discovery.", url: "zapier.com/apps" },
+    { name: "Make.com Templates", desc: "Publish your Make.com scenarios as templates on their official library.", url: "make.com/en/templates" },
+    { name: "n8n Templates", desc: "Share/sell workflows on n8n's community template library.", url: "n8n.io/workflows" },
+    { name: "Notion Marketplace", desc: "List Notion workspace templates with built-in distribution to millions of users.", url: "notionmarketplace.com" },
+    { name: "Airtable Marketplace", desc: "Publish Airtable extensions and templates for business users.", url: "airtable.com/marketplace" },
+    { name: "Monday.com Marketplace", desc: "Build and sell integrations and apps for Monday.com's 225k+ customers.", url: "monday.com/marketplace" },
+    { name: "ClickUp Apps", desc: "Publish automations and integrations to ClickUp's app marketplace.", url: "clickup.com" },
+    { name: "HubSpot App Marketplace", desc: "Sell HubSpot integrations to 200k+ HubSpot customers.", url: "ecosystem.hubspot.com" },
+    { name: "Salesforce AppExchange", desc: "World's largest business app marketplace. Sell Salesforce apps and consulting.", url: "appexchange.salesforce.com" },
+    { name: "Pipedream", desc: "Sell serverless automation workflows and components on developer-first platform.", url: "pipedream.com" },
+    { name: "Activepieces", desc: "Open-source automation. Publish premium pieces/connectors.", url: "activepieces.com" },
+    { name: "Pabbly Connect", desc: "Flat-rate automation platform. Sell setups, templates, and onboarding services.", url: "pabbly.com/connect" },
+    { name: "Integrately", desc: "Sell automation services and templates for this Zapier alternative.", url: "integrately.com" },
+  ],
+
+  templates: [
+    { name: "Notion Template Gallery", desc: "Notion's official marketplace. Submit templates and get discovered by millions.", url: "notion.so/templates", tag: "hot" },
+    { name: "Framer Marketplace", desc: "Sell premium Framer templates and UI kits directly in Framer.", url: "framer.com/marketplace", tag: "new" },
+    { name: "Webflow Templates", desc: "Sell Webflow site templates on official marketplace. High-intent buyers.", url: "webflow.com/templates" },
+    { name: "ThemeForest", desc: "Envato's massive marketplace. Sell website templates for WordPress, HTML, and more.", url: "themeforest.net", tag: "hot" },
+    { name: "TemplateMonster", desc: "Large template marketplace. Sell website, email, presentation templates.", url: "templatemonster.com" },
+    { name: "UI8", desc: "Premium UI design marketplace. Sell Figma, Sketch, XD components and kits.", url: "ui8.net" },
+    { name: "Creative Market", desc: "250k+ products marketplace for fonts, templates, graphics, and themes.", url: "creativemarket.com", tag: "hot" },
+    { name: "Envato Elements", desc: "Subscription model. Submit assets and earn royalties per download.", url: "elements.envato.com" },
+    { name: "Figma Community", desc: "Share and sell Figma UI kits, design systems, and plugins.", url: "figma.com/community" },
+    { name: "Canva Elements", desc: "Sell Canva templates and be a Canva Creator. Royalties per use.", url: "canva.com" },
+    { name: "Notion VIP", desc: "Curated Notion templates community with premium template sales.", url: "notion.vip" },
+    { name: "Gumroad Templates", desc: "Many top template sellers operate on Gumroad with strong audiences.", url: "gumroad.com" },
+    { name: "Design Bundles", desc: "SVG, fonts, templates. Good royalty program for regular designers.", url: "designbundles.net" },
+    { name: "The Hungry JPEG", desc: "Craft and design bundles marketplace with monthly bundle features.", url: "thehungryjpeg.com" },
+    { name: "MightyDeals", desc: "Submit premium design bundles and reach deal-hunting designers.", url: "mightydeals.com" },
+    { name: "FilterGrade", desc: "Sell Lightroom presets, Photoshop actions, and video LUTs.", url: "filtergrade.com" },
+    { name: "Sellfy (Templates)", desc: "Sell digital templates with instant delivery and 0% fees on paid plan.", url: "sellfy.com" },
+    { name: "Etsy Digital", desc: "Huge marketplace for printables, planners, spreadsheet templates.", url: "etsy.com" },
+    { name: "Pitch Templates", desc: "Sell presentation templates on Pitch's collaborative deck platform.", url: "pitch.com" },
+    { name: "SlidesGo", desc: "Apply to become a creator and sell or share presentation templates.", url: "slidesgo.com" },
+    { name: "Slides Carnival", desc: "Free template site that accepts creator contributions.", url: "slidescarnival.com" },
+    { name: "SlideModel", desc: "Professional presentation templates marketplace for business users.", url: "slidemodel.com" },
+    { name: "Presentation Go", desc: "Premium PowerPoint and Google Slides templates.", url: "presentationgo.com" },
+    { name: "Unbounce Marketplace", desc: "Sell landing page templates to marketers on Unbounce's ecosystem.", url: "unbounce.com" },
+    { name: "ConvertKit Commerce", desc: "Sell digital products including templates to your email audience.", url: "convertkit.com" },
+  ],
+
+  saas: [
+    { name: "Product Hunt", desc: "Launch SaaS products and get thousands of early adopters. Daily featured spots.", url: "producthunt.com", tag: "hot" },
+    { name: "AppSumo", desc: "Lifetime deal platform. Sell your SaaS to 1M+ deal-seeking users.", url: "appsumo.com", tag: "hot" },
+    { name: "SaaS Mantra", desc: "Lifetime deal marketplace. Alternative to AppSumo for early-stage SaaS.", url: "saasmantra.com" },
+    { name: "PitchGround", desc: "Another lifetime deal platform with active buyer community.", url: "pitchground.com" },
+    { name: "DealMirror", desc: "SaaS lifetime deals platform with developer-friendly submission process.", url: "dealmirror.com" },
+    { name: "Paddle", desc: "Merchant of record for SaaS. Billing, tax, dunning, global payments.", url: "paddle.com" },
+    { name: "Chargebee", desc: "Subscription billing and revenue operations for SaaS businesses.", url: "chargebee.com" },
+    { name: "Stripe Billing", desc: "Build your own SaaS billing with the most developer-friendly payment platform.", url: "stripe.com" },
+    { name: "G2 Marketplace", desc: "List your SaaS on G2 for organic discovery by enterprise buyers.", url: "g2.com" },
+    { name: "Capterra", desc: "Software review and discovery platform frequented by SMB buyers.", url: "capterra.com" },
+    { name: "GetApp", desc: "SMB software discovery platform. List and get reviewed.", url: "getapp.com" },
+    { name: "Software Advice", desc: "Enterprise and SMB software comparison and lead generation.", url: "softwareadvice.com" },
+    { name: "Salesforce AppExchange", desc: "Sell Salesforce-native apps to enterprise customers.", url: "appexchange.salesforce.com" },
+    { name: "HubSpot App Marketplace", desc: "List integrations and apps for HubSpot's 200k+ customers.", url: "ecosystem.hubspot.com" },
+    { name: "Shopify App Store", desc: "Build and sell Shopify apps to millions of merchants. High revenue potential.", url: "apps.shopify.com", tag: "hot" },
+    { name: "WordPress Plugin Directory", desc: "Freemium plugin model. Free listing, sell premium version externally.", url: "wordpress.org/plugins" },
+    { name: "CodeCanyon", desc: "Envato marketplace for scripts, code, plugins, and app components.", url: "codecanyon.net" },
+    { name: "Bubble Marketplace", desc: "Sell Bubble.io plugins and templates to the no-code community.", url: "bubble.io/marketplace" },
+    { name: "Webflow Apps", desc: "Build and list apps and integrations for Webflow's growing ecosystem.", url: "webflow.com/apps" },
+    { name: "Framer Plugins", desc: "Sell Framer plugins and components to design community.", url: "framer.com" },
+    { name: "Figma Plugins", desc: "Monetize Figma plugins through Figma's community system.", url: "figma.com/community" },
+    { name: "Chrome Web Store", desc: "Sell Chrome extensions to billions of Chrome users.", url: "chrome.google.com/webstore" },
+    { name: "Firefox Add-ons", desc: "Publish extensions on Mozilla's add-on marketplace.", url: "addons.mozilla.org" },
+    { name: "VS Code Marketplace", desc: "Sell or give away VS Code extensions to 30M+ developers.", url: "marketplace.visualstudio.com" },
+    { name: "JetBrains Marketplace", desc: "Sell plugins for IntelliJ, PyCharm, WebStorm, and other JetBrains IDEs.", url: "plugins.jetbrains.com" },
+  ],
+
+  design: [
+    { name: "Creative Market", desc: "Sell fonts, graphics, templates, mockups. Strong royalty model. 250k+ products.", url: "creativemarket.com", tag: "hot" },
+    { name: "Envato Elements", desc: "Submit assets and earn royalties per download in subscription model.", url: "elements.envato.com" },
+    { name: "UI8", desc: "Premium design marketplace for Figma, Sketch, XD kits and templates.", url: "ui8.net" },
+    { name: "Dribbble Shop", desc: "Sell design resources directly to Dribbble's huge community of designers.", url: "dribbble.com" },
+    { name: "Behance", desc: "Adobe's portfolio platform. License designs through Adobe Stock integration.", url: "behance.net" },
+    { name: "Adobe Stock Contributors", desc: "Sell photos, vectors, videos, and 3D assets to Adobe's massive ecosystem.", url: "stock.adobe.com" },
+    { name: "Shutterstock Contributors", desc: "Sell stock photos, vectors, footage, and music. Industry leader.", url: "submit.shutterstock.com" },
+    { name: "Font Squirrel", desc: "Submit and sell commercial-use fonts to developers and designers.", url: "fontsquirrel.com" },
+    { name: "MyFonts", desc: "Monotype-owned font marketplace. Sell fonts to typography enthusiasts.", url: "myfonts.com" },
+    { name: "FontSpring", desc: "Sell fonts with perpetual licenses. Higher royalty rates than most.", url: "fontspring.com" },
+    { name: "Rive Marketplace", desc: "Sell and share Rive animations used in apps and websites.", url: "rive.app/marketplace" },
+    { name: "LottieFiles", desc: "Share/sell Lottie animations used by devs in web and mobile apps.", url: "lottiefiles.com" },
+    { name: "Mockup World", desc: "Submit and list mockup templates used by brands globally.", url: "mockupworld.co" },
+    { name: "PixelBuddha", desc: "Premium design resources: mockups, UI kits, and graphic sets.", url: "pixelbuddha.net" },
+    { name: "GraphicRiver", desc: "Envato's graphic assets marketplace. Vectors, PSDs, icons, and more.", url: "graphicriver.net" },
+    { name: "Vecteezy", desc: "Submit vectors and earn through subscription downloads.", url: "vecteezy.com" },
+    { name: "Freepik Contributor", desc: "Submit vectors, photos, and PSDs to Freepik's massive audience.", url: "freepik.com" },
+    { name: "Design Bundles", desc: "SVGs, crafts, digital art. Good community and royalty rates.", url: "designbundles.net" },
+    { name: "YellowImages", desc: "Premium object mockups and design assets marketplace.", url: "yellowimages.com" },
+    { name: "Craft Bundles", desc: "SVG craft files and design bundles for crafters and designers.", url: "craftbundles.com" },
+    { name: "So Fontsy", desc: "SVG and font marketplace focused on Cricut and craft communities.", url: "sofontsy.com" },
+    { name: "3D Warehouse", desc: "Sell and share 3D models used by architects, designers, and devs.", url: "3dwarehouse.sketchup.com" },
+    { name: "TurboSquid", desc: "3D model marketplace for professional buyers in games, film, VR.", url: "turbosquid.com" },
+    { name: "CGTrader", desc: "3D model marketplace for industrial design and game assets.", url: "cgtrader.com" },
+    { name: "Sketchfab Store", desc: "Sell 3D models with interactive web previews.", url: "sketchfab.com/store" },
+  ],
+
+  dev: [
+    { name: "GitHub Marketplace", desc: "Sell developer tools, GitHub Actions, and apps to millions of devs.", url: "github.com/marketplace" },
+    { name: "CodeCanyon", desc: "PHP scripts, WordPress plugins, JavaScript components, mobile app code.", url: "codecanyon.net", tag: "hot" },
+    { name: "Gumroad (Dev)", desc: "Many devs sell boilerplates, starter kits, CLI tools, and APIs here.", url: "gumroad.com" },
+    { name: "Lemon Squeezy", desc: "Best checkout for software with license key generation built-in.", url: "lemonsqueezy.com" },
+    { name: "VS Code Marketplace", desc: "Sell or freemium VS Code extensions to 30M+ developers.", url: "marketplace.visualstudio.com" },
+    { name: "JetBrains Marketplace", desc: "Plugins for IntelliJ, WebStorm, PyCharm, and other JetBrains IDEs.", url: "plugins.jetbrains.com" },
+    { name: "npm", desc: "Publish paid packages or use npm to distribute freemium software tools.", url: "npmjs.com" },
+    { name: "RapidAPI Marketplace", desc: "List and monetize your APIs. 4M+ developers using the platform.", url: "rapidapi.com" },
+    { name: "API Layer", desc: "Sell APIs to developers and businesses through this managed API marketplace.", url: "apilayer.com" },
+    { name: "Apify Store", desc: "Sell web scraping actors and automation tools to data teams.", url: "apify.com/store" },
+    { name: "Pipedream", desc: "Publish serverless automation components and earn from usage.", url: "pipedream.com" },
+    { name: "Shopify App Store", desc: "Build and sell Shopify apps. Shopify has millions of active merchants.", url: "apps.shopify.com" },
+    { name: "WordPress.org Plugins", desc: "Free plugin with premium upsell via your own site or EDD.", url: "wordpress.org/plugins" },
+    { name: "WPLift", desc: "Submit WordPress products and plugins for review and promotion.", url: "wplift.com" },
+    { name: "WooCommerce Extensions", desc: "Submit plugins to WooCommerce's official extension store.", url: "woocommerce.com/products" },
+    { name: "Bubble Marketplace", desc: "Sell no-code plugins and templates to Bubble's growing community.", url: "bubble.io/marketplace" },
+    { name: "Webflow Apps", desc: "Build apps and integrations listed inside Webflow's designer panel.", url: "webflow.com/apps" },
+    { name: "Framer Plugins", desc: "Sell and distribute Framer plugins to design-to-code community.", url: "framer.com" },
+    { name: "Raycast Store", desc: "Sell Raycast extensions to power users and developers on macOS.", url: "raycast.com/store" },
+    { name: "Linear Extensions", desc: "Build and distribute extensions for Linear's project management platform.", url: "linear.app" },
+    { name: "Notion API Integrations", desc: "Sell Notion integrations and automation services.", url: "developers.notion.com" },
+    { name: "Atlassian Marketplace", desc: "Sell Jira, Confluence, and Trello apps. Enterprise buyer base.", url: "marketplace.atlassian.com" },
+    { name: "ServiceNow Store", desc: "Sell enterprise workflow apps to ServiceNow's large enterprise base.", url: "store.servicenow.com" },
+    { name: "Slack App Directory", desc: "Publish Slack apps and bots. Monetize through subscriptions.", url: "slack.com/apps" },
+    { name: "Microsoft Teams Apps", desc: "Sell apps and bots in the Teams App Store.", url: "appsource.microsoft.com" },
+    { name: "Discord Marketplace", desc: "Sell Discord bots and server templates to communities.", url: "discordapp.com/application-directory" },
+    { name: "Replit Bounties", desc: "Offer development services through Replit's bounty board.", url: "replit.com/bounties" },
+  ],
+
+  marketplace: [
+    { name: "Etsy", desc: "185M+ buyers. Best for printables, templates, digital art, and craft files.", url: "etsy.com", tag: "hot" },
+    { name: "Amazon KDP", desc: "Self-publish ebooks and print books. Reach Amazon's massive global audience.", url: "kdp.amazon.com", tag: "hot" },
+    { name: "eBay", desc: "Sell digital goods, licenses, downloads, and collectibles globally.", url: "ebay.com" },
+    { name: "Rakuten", desc: "Large e-commerce network. Sell through affiliate-driven marketplace.", url: "rakuten.com" },
+    { name: "Walmart Marketplace", desc: "Sell as a third-party seller to Walmart's US customer base.", url: "marketplace.walmart.com" },
+    { name: "Wish", desc: "Global mobile-first marketplace. Good for digital goods targeting price-sensitive buyers.", url: "wish.com" },
+    { name: "AliExpress", desc: "Global marketplace accessible to international sellers.", url: "aliexpress.com" },
+    { name: "Bonanza", desc: "Alternative to eBay. Low fees. Good for niche digital and physical products.", url: "bonanza.com" },
+    { name: "Poshmark", desc: "Social commerce for fashion. Expanding to digital goods.", url: "poshmark.com" },
+    { name: "Facebook Marketplace", desc: "Free listing. Great for local and national reach. Digital goods possible.", url: "facebook.com/marketplace" },
+    { name: "Instagram Shopping", desc: "Tag products directly in posts and stories. Link to your store.", url: "business.instagram.com" },
+    { name: "TikTok Shop", desc: "In-app shopping with huge organic discovery potential via For You page.", url: "shop.tiktok.com", tag: "new" },
+    { name: "Pinterest Shopping", desc: "Product pins and catalog ads. Great for visual digital products.", url: "pinterest.com/business" },
+    { name: "YouTube Merch Shelf", desc: "Sell merchandise and digital products directly below your videos.", url: "youtube.com" },
+    { name: "WhatsApp Business Catalog", desc: "Showcase and sell products directly in WhatsApp conversations.", url: "business.whatsapp.com" },
+    { name: "Craigslist", desc: "Free local classifieds. Surprisingly effective for freelance services.", url: "craigslist.org" },
+    { name: "Product Hunt", desc: "Launch digital products and get discovered by early adopters.", url: "producthunt.com" },
+    { name: "Indie Hackers", desc: "Sell and promote indie products to a community of builders.", url: "indiehackers.com" },
+    { name: "BetaList", desc: "List your early-stage product and get beta users who can become buyers.", url: "betalist.com" },
+    { name: "Hacker News Show HN", desc: "Launch on Show HN for organic developer and builder audience.", url: "news.ycombinator.com" },
+  ],
+
+  print: [
+    { name: "Printful", desc: "Largest POD. Integrates with Shopify, WooCommerce, Etsy. T-shirts to wall art.", url: "printful.com", tag: "hot" },
+    { name: "Printify", desc: "Largest printer network (900+ products). Often cheaper than Printful.", url: "printify.com", tag: "hot" },
+    { name: "Redbubble", desc: "Marketplace + POD. Upload art once, sell on 70+ product types.", url: "redbubble.com" },
+    { name: "Merch by Amazon", desc: "List designs on Amazon's massive marketplace. Royalties per sale. Apply for access.", url: "merch.amazon.com" },
+    { name: "Zazzle", desc: "Customizable products marketplace. Upload designs and set royalty rates.", url: "zazzle.com" },
+    { name: "Society6", desc: "Art-focused POD. Wall art, furniture, tech accessories from your designs.", url: "society6.com" },
+    { name: "TeeSpring / Spring", desc: "Creator commerce with POD + digital products. YouTube/TikTok integration.", url: "spri.ng" },
+    { name: "Fine Art America", desc: "Sell wall art prints, framed art, canvas, and home decor.", url: "fineartamerica.com" },
+    { name: "SPOD", desc: "Fast (48hr) fulfillment. Good for Shopify stores needing speed.", url: "spod.com" },
+    { name: "Gooten", desc: "Global POD network with API for automated order processing.", url: "gooten.com" },
+    { name: "Prodigi", desc: "Global print network. Books, wall art, apparel with worldwide fulfillment.", url: "prodigi.com" },
+    { name: "Pixels", desc: "Sell art prints and photography as wall art, phone cases, and more.", url: "pixels.com" },
+    { name: "Threadless", desc: "Artist community + POD marketplace. Submit designs, earn royalties.", url: "threadless.com" },
+    { name: "CafePress", desc: "Long-running POD platform. Large existing customer base.", url: "cafepress.com" },
+    { name: "Gelato", desc: "Global POD with 100+ production partners in 33 countries. Low shipping.", url: "gelato.com" },
+    { name: "IngramSpark", desc: "Self-publishing for print books and ebooks. Global book distribution.", url: "ingramspark.com" },
+    { name: "Lulu", desc: "Self-publish books, photo books, and calendars with global distribution.", url: "lulu.com" },
+    { name: "BookBaby", desc: "Full-service self-publishing with editing, design, print, and distribution.", url: "bookbaby.com" },
+    { name: "Draft2Digital", desc: "Distribute ebooks to all major retailers including Amazon and Apple Books.", url: "draft2digital.com" },
+    { name: "Smashwords", desc: "Indie ebook distributor. Reach Kobo, Barnes & Noble, Apple Books.", url: "smashwords.com" },
+  ],
+
+  stock: [
+    { name: "Shutterstock", desc: "Sell photos, vectors, footage, and music. Industry's largest stock marketplace.", url: "submit.shutterstock.com", tag: "hot" },
+    { name: "Adobe Stock", desc: "Submit to Adobe's stock library. Used directly by 25M+ Creative Cloud users.", url: "stock.adobe.com/contributors" },
+    { name: "Getty Images", desc: "Premium editorial and creative stock. High payouts for exclusive content.", url: "gettyimages.com" },
+    { name: "iStock (by Getty)", desc: "Subscription model stock. Part of Getty ecosystem.", url: "istockphoto.com" },
+    { name: "Alamy", desc: "Known for higher commission rates (40-50%). Great for editorial photography.", url: "alamy.com" },
+    { name: "500px", desc: "Photographer community with licensing marketplace. Good for fine art photography.", url: "500px.com" },
+    { name: "EyeEm", desc: "AI-curated photo community with premium licensing marketplace.", url: "eyeem.com" },
+    { name: "Stocksy", desc: "Boutique cooperative. Selective, but pays 50-75% royalties. Quality-focused.", url: "stocksy.com" },
+    { name: "Pond5", desc: "Strong for video, audio, and 3D assets. Good royalty rates.", url: "pond5.com" },
+    { name: "Artgrid", desc: "Premium footage library. Submit cinematic video clips for licensing.", url: "artgrid.io" },
+    { name: "Artlist", desc: "Music and SFX licensing. Apply as a musician to earn from placements.", url: "artlist.io" },
+    { name: "Epidemic Sound", desc: "One of the largest music licensing platforms. Apply for artist partnership.", url: "epidemicsound.com" },
+    { name: "AudioJungle", desc: "Envato's music and audio marketplace. Sell music, SFX, and podcasts.", url: "audiojungle.net" },
+    { name: "Musicbed", desc: "Sync licensing for filmmakers. Apply as a musician for licensing deals.", url: "musicbed.com" },
+    { name: "Pixabay", desc: "Share free assets and monetize through the Pixabay affiliate program.", url: "pixabay.com" },
+    { name: "Unsplash", desc: "Gain exposure and sell prints through Unsplash's partner programs.", url: "unsplash.com" },
+    { name: "Pexels", desc: "Free platform that drives massive traffic for portfolio visibility.", url: "pexels.com" },
+    { name: "Depositphotos", desc: "Sell photos, vectors, and footage to 200k+ business clients.", url: "depositphotos.com" },
+    { name: "Dreamstime", desc: "Community-driven stock platform. Sell photos and vectors.", url: "dreamstime.com" },
+    { name: "Canstock Photo", desc: "Stock photography community with fair royalty structure.", url: "canstockphoto.com" },
+  ],
+
+  niche: [
+    { name: "Itch.io", desc: "Indie game marketplace. Also used for digital art, zines, tools, and soundpacks.", url: "itch.io", tag: "hot" },
+    { name: "Patreon", desc: "Monthly memberships. Best for content creators, artists, writers, and musicians.", url: "patreon.com" },
+    { name: "Substack", desc: "Paid newsletters. 10% fee. Strong built-in discoverability network.", url: "substack.com" },
+    { name: "Ghost", desc: "Self-hosted or managed newsletter + membership. 0% fees on self-hosted.", url: "ghost.org" },
+    { name: "Beehiiv", desc: "Newsletter platform with paid subscriptions and boosts monetization.", url: "beehiiv.com", tag: "new" },
+    { name: "Twitch", desc: "Subscriptions, bits, channel points. Best for live streamers.", url: "twitch.tv" },
+    { name: "OnlyFans", desc: "Subscription content platform. Popular for exclusive creator content.", url: "onlyfans.com" },
+    { name: "Fanvue", desc: "Creator subscription platform with lower fees than OnlyFans.", url: "fanvue.com" },
+    { name: "Mintable", desc: "Sell digital art as NFTs without gas fees. Gasless minting.", url: "mintable.com" },
+    { name: "OpenSea", desc: "Largest NFT marketplace. Sell digital art, collectibles, and game assets.", url: "opensea.io" },
+    { name: "Foundation", desc: "Curated NFT platform for fine art creators. Invite-only, high quality.", url: "foundation.app" },
+    { name: "MakersPlace", desc: "Digital art marketplace using blockchain authentication.", url: "makersplace.com" },
+    { name: "ArtStation", desc: "Game and film industry. Sell prints, tutorials, and digital brushes.", url: "artstation.com" },
+    { name: "Cubebrush", desc: "Game dev assets marketplace for textures, models, brushes.", url: "cubebrush.co" },
+    { name: "GameDevMarket", desc: "Assets, tools, and templates specifically for game developers.", url: "gamedevmarket.net" },
+    { name: "Asset Store (Unity)", desc: "Sell Unity game assets, tools, and VFX to 1M+ Unity developers.", url: "assetstore.unity.com" },
+    { name: "Unreal Marketplace", desc: "Sell Unreal Engine assets, environments, and code plugins.", url: "unrealengine.com/marketplace" },
+    { name: "Fab (Epic)", desc: "Epic's unified asset marketplace combining Quixel and UE Marketplace.", url: "fab.com", tag: "new" },
+    { name: "Envato Tuts+", desc: "Submit tutorials and courses on creative and technical topics.", url: "tutsplus.com" },
+    { name: "Zety", desc: "Resume templates and career tools marketplace.", url: "zety.com" },
+    { name: "Resumonk", desc: "Sell resume templates and career document templates.", url: "resumonk.com" },
+    { name: "Regalia", desc: "Academic paper publishing and academic asset marketplace.", url: "regalia.app" },
+    { name: "Teachers Pay Teachers", desc: "Sell educational resources to 7M+ educators globally.", url: "teacherspayteachers.com" },
+    { name: "Outschool", desc: "Teach live online classes to K-12 students. Strong demand.", url: "outschool.com" },
+    { name: "Varsity Tutors", desc: "Offer tutoring and online courses in academic subjects.", url: "varsitytutors.com" },
+    { name: "Wyzant", desc: "Connect with students for 1:1 tutoring. Keep 75% of what you earn.", url: "wyzant.com" },
+    { name: "Degreed", desc: "Corporate learning platform. Sell corporate upskilling content.", url: "degreed.com" },
+    { name: "Articulate", desc: "Build and sell e-learning courses for corporate training market.", url: "articulate.com" },
+    { name: "Loom Marketplace", desc: "Sell video-based tutorials and walkthroughs to business users.", url: "loom.com" },
+  ],
+};
+
+// Populate grids
+Object.entries(DATA).forEach(([cat, items]) => {
+  const grid = document.getElementById(`${cat}-grid`);
+  if (!grid) return;
+  items.forEach(item => {
+    const tagClass = item.tag || '';
+    const tagLabel = item.tag ? item.tag.toUpperCase() : '';
+    grid.innerHTML += `
+      <div class="card" data-cat="${cat}" data-name="${item.name.toLowerCase()}" data-desc="${item.desc.toLowerCase()}">
+        <div class="card-top">
+          <span class="card-name">${item.name}</span>
+          ${tagLabel ? `<span class="card-tag ${tagClass}">${tagLabel}</span>` : ''}
+        </div>
+        <p class="card-desc">${item.desc}</p>
+        <a class="card-url" href="https://${item.url}" target="_blank">${item.url}</a>
+      </div>
+    `;
+  });
+});
+
+// Count total
+const allCards = document.querySelectorAll('.card');
+document.getElementById('totalCount').textContent = allCards.length + '+';
+
+// Filter by section
+function filterSection(cat, btn) {
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('section.section').forEach(s => {
+    if (cat === 'all' || s.dataset.cat === cat) {
+      s.classList.remove('hidden');
+    } else {
+      s.classList.add('hidden');
+    }
+  });
+}
+
+// Search
+function searchCards(query) {
+  const q = query.toLowerCase().trim();
+  document.querySelectorAll('.card').forEach(card => {
+    const match = !q || card.dataset.name.includes(q) || card.dataset.desc.includes(q);
+    card.classList.toggle('hidden', !match);
+  });
+  // Show all sections when searching
+  if (q) {
+    document.querySelectorAll('section.section').forEach(s => s.classList.remove('hidden'));
+  }
+}
+
+// Intersection observer for section animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.05 });
+document.querySelectorAll('.section').forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
